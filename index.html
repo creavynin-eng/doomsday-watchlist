@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b110c">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Avengers: Doomsday se pehle Marvel ki official watchlist, India release countdown ke saath. Tick karke apna progress save karein.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doomsday">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Avengers: Doomsday Watchlist</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  /* Animations sirf tab jab device reduced-motion nahi maangta aur IntersectionObserver hai */
+  (function () {
+    var d = document.documentElement;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) d.classList.add('js');
+  })();
+</script>
+<style>
+@font-face {
+  font-family: "Lora";
+  src: url("lora.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("anton.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b110c;
+  --panel: #121a14;
+  --panel-2: #1a251c;
+  --line: #27352a;
+  --steel: #98a39b;
+  --steel-dim: #52625a;
+  --text: #e8ece4;
+  --soft: #bcc7bb;
+  --muted: #8c9c8f;
+  --acc: #5fae4f;
+  --acc-ink: #071207;
+  --brass: #b79f5e;
+  --serif: "Lora", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gx: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --w: 680px;
+  --poster: 84px;
+  --bar: calc(52px + env(safe-area-inset-top));
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; position: relative;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+/* poore page ke peeche Doom ki halki si texture */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("hero-doom.jpg") center / cover no-repeat; opacity: .07;
+}
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* corner cut: armor jaisa kata hua kona */
+.cut { --cut: 18px; border-top-right-radius: 0 !important; }
+.cut::after {
+  content: ""; position: absolute; top: -1px; right: -1px; z-index: 3;
+  width: var(--cut); height: var(--cut); pointer-events: none;
+  background: linear-gradient(225deg, var(--bg) 0, var(--bg) calc(50% - 1px), var(--steel-dim) calc(50% - 1px), var(--steel-dim) 50%, transparent 50%);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  padding-top: env(safe-area-inset-top);
+  background: linear-gradient(180deg, rgba(11, 17, 12, .72), rgba(11, 17, 12, 0));
+  border-bottom: 1px solid transparent;
+  transition: background .25s ease, border-color .25s ease;
+}
+.topbar.solid {
+  background: rgba(11, 17, 12, .9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+.topbar__in {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  height: 52px; max-width: var(--w); margin: 0 auto; padding: 0 var(--gx);
+}
+.brand { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; letter-spacing: -.005em; }
+.topbar__r { display: flex; align-items: center; gap: 8px; }
+.topbar__count {
+  font-family: var(--display); font-size: .95rem; letter-spacing: .04em;
+  padding: 3px 10px 2px; border-radius: 3px; background: rgba(26, 37, 28, .9);
+  border: 1px solid var(--line); font-variant-numeric: tabular-nums;
+}
+.topbar__install {
+  min-height: 32px; padding: 0 12px; border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--acc); background: transparent; color: var(--acc);
+  font-size: .8rem; font-weight: 700;
+}
+.topbar__bar { height: 2px; }
+.topbar__bar i { display: block; width: 0; height: 100%; background: var(--acc); transition: width .4s ease; }
+
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 var(--gx); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; display: flex; align-items: flex-end;
+  min-height: clamp(580px, 90svh, 720px); overflow: hidden;
+}
+.hero__art {
+  position: absolute; left: 0; right: 0; bottom: 0; top: var(--bar);
+  max-width: 820px; margin: 0 auto;
+}
+.hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.hero__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 12, .5) 0, rgba(11, 17, 12, 0) 20%, rgba(11, 17, 12, 0) 40%, rgba(11, 17, 12, .78) 74%, var(--bg) 100%);
+}
+@media (min-width: 860px) {
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(11, 17, 12, .5) 0, rgba(11, 17, 12, 0) 20%, rgba(11, 17, 12, 0) 40%, rgba(11, 17, 12, .78) 74%, var(--bg) 100%),
+      linear-gradient(90deg, var(--bg), rgba(11, 17, 12, 0) 20%, rgba(11, 17, 12, 0) 80%, var(--bg));
+  }
+}
+.hero__in { position: relative; width: 100%; max-width: var(--w); margin: 0 auto; padding: 0 var(--gx) 72px; }
+.hero h1 {
+  margin: 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.1rem, 8.4vw + .2rem, 3.2rem); line-height: 1.06; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.hero__lead { margin: 14px 0 0; color: var(--soft); max-width: 46ch; }
+
+/* ---------- Countdown ---------- */
+.count { position: relative; z-index: 2; margin-top: -44px; }
+.count__card {
+  --cut: 24px;
+  position: relative; border: 1px solid var(--steel-dim); border-radius: 6px; background: #0a0f0b;
+}
+.count__bg { position: absolute; inset: 0; border-radius: 5px 0 5px 5px; overflow: hidden; z-index: 0; }
+.count__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.count__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 12, 9, .5), rgba(8, 12, 9, .9) 58%);
+}
+.count__card::before {
+  content: ""; position: absolute; inset: 12px; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(circle, #aab4ad 0 1.6px, rgba(0,0,0,0) 2.4px) 0 0 / 7px 7px no-repeat,
+    radial-gradient(circle, #aab4ad 0 1.6px, rgba(0,0,0,0) 2.4px) 0 100% / 7px 7px no-repeat,
+    radial-gradient(circle, #aab4ad 0 1.6px, rgba(0,0,0,0) 2.4px) 100% 100% / 7px 7px no-repeat;
+  opacity: .6;
+}
+.count__body { position: relative; z-index: 2; padding: 22px 18px 18px; }
+.count__logo { width: min(210px, 62%); height: auto; }
+.count h2 {
+  margin: 14px 0 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; font-weight: 700;
+}
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 0; }
+.tile {
+  padding: 10px 2px 8px; text-align: center;
+  background: rgba(8, 12, 9, .74); border: 1px solid rgba(152, 163, 155, .28); border-radius: 3px;
+}
+.tile b {
+  display: block; font-family: var(--display); font-weight: 400;
+  font-size: clamp(2rem, 10vw, 2.9rem); line-height: 1.05; letter-spacing: .01em;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.tile span { display: block; margin-top: 4px; font-size: .74rem; color: var(--muted); }
+.count__live {
+  margin: 14px 0 0; padding: 14px; border-left: 3px solid var(--acc);
+  background: rgba(8, 12, 9, .74); font-family: var(--serif); font-size: 1.05rem;
+}
+.count__meta { margin: 14px 0 0; color: var(--soft); font-size: .88rem; line-height: 1.55; }
+.count__meta b { color: var(--text); }
+.linkbtn {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; padding: 0 14px;
+  border: 1px solid var(--steel-dim); border-radius: 4px; background: rgba(8, 12, 9, .6);
+  color: var(--text); font-size: .86rem; font-weight: 700; text-decoration: none;
+}
+
+/* ---------- Progress ---------- */
+.progress {
+  position: relative; margin-top: 18px; padding: 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+}
+.progress__head { display: flex; align-items: baseline; gap: 10px; }
+.progress__head strong {
+  font-family: var(--display); font-weight: 400; font-size: 2.2rem; line-height: 1; letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+.progress__head span { color: var(--muted); font-size: .9rem; }
+.segs { display: flex; gap: 4px; margin-top: 14px; }
+.seg {
+  flex: 1; height: 10px; border-radius: 2px; background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background .3s ease;
+}
+.segs.boot .seg { transition-delay: calc(var(--i) * 45ms); }
+.seg.on { background: var(--acc); box-shadow: none; }
+.next {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; margin-top: 14px; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--panel-2);
+  color: inherit; text-align: left; cursor: pointer;
+}
+.next:disabled { cursor: default; }
+.next__l { color: var(--muted); font-size: .8rem; }
+.next__t { font-family: var(--serif); font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 calc(-1 * var(--gx)); padding: 22px var(--gx) 4px;
+  scrollbar-width: none; scroll-margin-top: 64px;
+}
+.filters::-webkit-scrollbar { display: none; }
+.fchip {
+  flex: none; min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: transparent; color: var(--muted);
+  font-size: .875rem; font-weight: 600; cursor: pointer;
+}
+.fchip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #0e140f; }
+
+/* ---------- Sections ---------- */
+.sec { margin-top: 34px; }
+.sec__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.sec__head h2 { margin: 0; font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.sec__count { color: var(--muted); font-size: .85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sec__intro { margin: 12px 0 18px; color: var(--soft); font-size: .95rem; max-width: 60ch; }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.row { position: relative; scroll-margin-top: 80px; }
+.list--seq .row { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; }
+.list--seq .row::before {
+  content: ""; position: absolute; left: 16px; top: 0; bottom: -14px; width: 2px; background: var(--line);
+}
+.list--seq .row:first-child::before { top: 31px; }
+.list--seq .row:last-child::before { display: none; }
+.list--plain .node { display: none; }
+
+.node {
+  --oct: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  position: relative; z-index: 1; width: 34px; height: 34px; margin-top: 14px;
+  display: grid; place-items: center; padding-top: 2px;
+  background: var(--steel-dim); clip-path: var(--oct); color: var(--soft);
+  font-family: var(--display); font-size: .95rem; line-height: 1; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.node::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--bg); clip-path: var(--oct); }
+.node svg { display: none; width: 18px; height: 18px; margin-top: -2px; }
+.is-done .node { background: var(--acc); color: var(--acc-ink); }
+.is-done .node::before { background: var(--acc); }
+.is-done .node svg { display: block; }
+.is-done .node .node__n { display: none; }
+
+.node svg, .box svg, .poster__ok svg {
+  fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.entry {
+  position: relative; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; transition: border-color .2s;
+}
+.entry::after { --cut: 16px; }
+.entry__top { display: grid; grid-template-columns: var(--poster) minmax(0, 1fr); gap: 14px; padding: 14px; }
+.poster {
+  position: relative; width: var(--poster); height: var(--poster);
+  border-radius: 4px; overflow: hidden; background: var(--panel-2);
+}
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+.ph {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  background: linear-gradient(145deg, #25362b, #121a14 62%, #232b17);
+  color: var(--steel); font-family: var(--display); font-size: 1.5rem; letter-spacing: .03em;
+}
+.poster__ok {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(8, 16, 10, .66); color: var(--acc); opacity: 0; transition: opacity .2s;
+}
+.poster__ok svg { width: 34px; height: 34px; }
+.is-done .poster__ok { opacity: 1; }
+
+.entry__head { min-width: 0; padding-right: 8px; }
+.entry__title {
+  margin: 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.28;
+  font-weight: 700; letter-spacing: -.005em; overflow-wrap: anywhere;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+  border-radius: 3px; background: var(--panel-2); color: var(--muted);
+  font-size: .75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.chip--imdb { background: #f5c518; color: #161200; font-weight: 800; }
+.chip--cert { background: transparent; box-shadow: inset 0 0 0 1px var(--steel-dim); }
+
+.entry__body { padding: 0 14px 14px; }
+.entry__text { margin: 0; color: var(--soft); font-size: .92rem; line-height: 1.58; }
+.entry__text b { color: var(--text); }
+.entry__note {
+  margin: 10px 0 0; padding: 10px 12px;
+  border-left: 3px solid var(--brass); border-radius: 0 4px 4px 0;
+  background: rgba(183, 159, 94, .09); color: var(--soft); font-size: .85rem; line-height: 1.5;
+}
+
+.tick {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 54px; padding: 0 14px; border-top: 1px solid var(--line);
+  border-radius: 0 0 5px 5px; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.tick__in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.box {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 5px; border: 2px solid #5f7268; color: var(--acc-ink);
+  transition: background .15s, border-color .15s;
+}
+.box svg { width: 16px; height: 16px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.tick__in:checked + .box { background: var(--acc); border-color: var(--acc); }
+.tick__in:checked + .box svg { opacity: 1; transform: none; }
+.tick__in:focus-visible + .box { outline: 2px solid var(--brass); outline-offset: 3px; }
+.tick__txt { font-size: .92rem; font-weight: 600; }
+.tick__txt .on { display: none; }
+.is-done .tick__txt .on { display: inline; }
+.is-done .tick__txt .off { display: none; }
+.tick__when { margin-left: auto; color: var(--muted); font-size: .78rem; font-weight: 500; white-space: nowrap; }
+
+.is-done .entry { border-color: rgba(95, 174, 79, .45); }
+.is-done .entry__top, .is-done .entry__body { opacity: .6; }
+.is-done .tick { background: rgba(95, 174, 79, .08); }
+
+@keyframes flash {
+  from { box-shadow: 0 0 0 0 rgba(183, 159, 94, .7); }
+  to { box-shadow: 0 0 0 10px rgba(183, 159, 94, 0); }
+}
+.row.flash .entry { animation: flash 1s ease-out 1; }
+
+/* ---------- Shortcut ---------- */
+.shortcut {
+  position: relative; padding: 18px; border: 1px solid var(--brass); border-radius: 6px;
+  background: linear-gradient(160deg, rgba(183, 159, 94, .14), rgba(183, 159, 94, .03));
+}
+.shortcut::after { --cut: 20px; background: linear-gradient(225deg, var(--bg) 0, var(--bg) calc(50% - 1px), var(--brass) calc(50% - 1px), var(--brass) 50%, transparent 50%); }
+.shortcut h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
+.shortcut p { margin: 0 0 14px; color: var(--soft); font-size: .95rem; }
+.shortcut b { color: var(--text); }
+
+.btn {
+  min-height: 46px; padding: 0 18px; border-radius: 4px; border: 1px solid transparent;
+  font-size: .9rem; font-weight: 700; cursor: pointer;
+}
+.btn--primary { background: var(--acc); color: var(--acc-ink); }
+.btn--ghost { background: transparent; border-color: var(--steel-dim); color: var(--soft); }
+
+.empty {
+  margin: 28px 0 0; padding: 22px 16px; text-align: center;
+  border: 1px dashed var(--steel-dim); border-radius: 6px; color: var(--soft);
+}
+
+/* ---------- Outro ---------- */
+.outro { position: relative; margin-top: 40px; border: 1px solid var(--steel-dim); border-radius: 6px; min-height: 230px; display: flex; align-items: flex-end; }
+.outro__art { position: absolute; inset: 0; border-radius: 5px 0 5px 5px; overflow: hidden; }
+.outro__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.outro__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 9, .2), rgba(8, 12, 9, .92) 78%); }
+.outro__in { position: relative; z-index: 2; padding: 18px; }
+.outro h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
+.outro p { margin: 0 0 14px; color: var(--soft); font-size: .92rem; }
+
+/* ---------- Footer ---------- */
+.foot {
+  margin-top: 36px; padding: 24px 0 calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem;
+}
+.foot p { margin: 0 0 12px; max-width: 60ch; }
+.foot__act { display: flex; flex-wrap: wrap; gap: 8px; }
+.warn {
+  padding: 10px 12px; border-radius: 4px; color: #ecd9a4;
+  background: rgba(183, 159, 94, .1); border: 1px solid rgba(183, 159, 94, .35);
+}
+
+/* ---------- Install sheet ---------- */
+.install {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; pointer-events: none;
+  padding: 0 var(--gx) calc(12px + env(safe-area-inset-bottom));
+}
+.install__card {
+  pointer-events: auto; max-width: var(--w); margin: 0 auto;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px;
+  background: var(--panel-2); border: 1px solid var(--steel-dim); border-radius: 8px;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .5);
+  transform: translateY(135%); transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.install.show .install__card { transform: none; }
+.install__card img { width: 52px; height: 52px; border-radius: 10px; }
+.install__card strong { display: block; font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; }
+.install__card p { margin: 4px 0 0; color: var(--soft); font-size: .85rem; line-height: 1.45; }
+.install__act { grid-column: 1 / -1; display: flex; gap: 8px; }
+.install__act .btn { flex: 1; }
+
+/* ---------- Motion ---------- */
+html.js .seq { opacity: 0; transform: translateY(18px); }
+html.js.ready .seq {
+  opacity: 1; transform: none;
+  transition: opacity .75s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0) * 1ms), transform .75s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0) * 1ms);
+}
+html.js .hero__art img { opacity: 0; transform: scale(1.07); }
+html.js.ready .hero__art img { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+@media (min-width: 640px) {
+  :root { --poster: 112px; }
+  .entry__title { font-size: 1.25rem; }
+  .entry__text { font-size: .95rem; }
+  .count__body { padding: 26px 24px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__in">
+    <span class="brand">Doomsday Watchlist</span>
+    <div class="topbar__r">
+      <button type="button" class="topbar__install" id="instTop" hidden>Install</button>
+      <span class="topbar__count" id="topCount" aria-live="polite">0 / 15</span>
+    </div>
+  </div>
+  <div class="topbar__bar" aria-hidden="true"><i id="topBar"></i></div>
+</header>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__art" aria-hidden="true">
+    <img src="hero-doom.jpg" alt="" width="1024" height="1024" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__in">
+    <h1 id="heroTitle" class="seq" style="--d:250">Doomsday se pehle, yeh sab dekh lo</h1>
+    <p class="hero__lead seq" style="--d:400">Marvel ki official list ke 14 movies aur 1 web series. Jo dekh chuke hain unhe tick kar dein, progress aapke browser mein save rehta hai.</p>
+  </div>
+</section>
+
+<main>
+  <section class="count wrap" id="countdown" aria-labelledby="cdTitle">
+    <div class="count__card cut seq" style="--d:550">
+      <div class="count__bg" aria-hidden="true"><img src="mask-poster.jpg" alt="" width="800" height="1186" loading="eager" decoding="async"></div>
+      <div class="count__body">
+        <img class="count__logo" src="logo-doomsday.png" alt="Avengers: Doomsday" width="882" height="328">
+        <h2 id="cdTitle">India mein release hone mein</h2>
+
+        <div class="tiles" id="cdGrid" role="timer" aria-label="Release countdown">
+          <div class="tile seq" style="--d:700"><b id="cdD">00</b><span>Din</span></div>
+          <div class="tile seq" style="--d:780"><b id="cdH">00</b><span>Ghante</span></div>
+          <div class="tile seq" style="--d:860"><b id="cdM">00</b><span>Minute</span></div>
+          <div class="tile seq" style="--d:940"><b id="cdS">00</b><span>Second</span></div>
+        </div>
+        <p class="count__live" id="cdLive" hidden>Avengers: Doomsday ab India ke theatres mein hai.</p>
+
+        <p class="count__meta">
+          <b>17 December 2026</b> ko India mein, Hindi, English, Tamil aur Telugu mein. US release 18 December hai, yaani India mein film ek din pehle aa rahi hai.
+        </p>
+        <a class="linkbtn" href="https://www.youtube.com/results?search_query=Marvel+Studios+DOOMSDAY+CLOCK" target="_blank" rel="noopener noreferrer">Marvel ka official Doomsday Clock dekhein</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section class="progress cut seq" style="--d:650" aria-label="Aapka progress">
+      <div class="progress__head">
+        <strong id="pCount">0 / 15</strong>
+        <span>titles dekh liye</span>
+      </div>
+      <div class="segs boot" id="segs" aria-hidden="true"></div>
+      <button type="button" class="next" id="nextBtn">
+        <span class="next__l">Agla dekhna hai</span>
+        <span class="next__t" id="nextTitle">X-Men</span>
+      </button>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="List filter">
+      <button type="button" class="fchip" data-filter="all" aria-pressed="true">Sab</button>
+      <button type="button" class="fchip" data-filter="todo" aria-pressed="false">Dekhna baaki</button>
+      <button type="button" class="fchip" data-filter="done" aria-pressed="false">Dekh liya</button>
+      <button type="button" class="fchip" data-filter="shortcut" aria-pressed="false">Shortcut</button>
+    </nav>
+
+    <section class="sec" id="sec-official" aria-labelledby="h-official">
+      <header class="sec__head">
+        <h2 id="h-official">Marvel ki Official Watchlist</h2>
+        <span class="sec__count" id="count-official">0/15 dekhe</span>
+      </header>
+      <p class="sec__intro">Marvel ke mutabiq in 14 movies aur 1 web series ko is order mein dekhna sabse behtar hai.</p>
+      <ol class="list list--seq" id="list-official"></ol>
+    </section>
+
+    <section class="sec" id="sec-extra" aria-labelledby="h-extra">
+      <header class="sec__head">
+        <h2 id="h-extra">Additional Recommendations</h2>
+        <span class="sec__count" id="count-extra">0/3 dekhe</span>
+      </header>
+      <p class="sec__intro">Confusion se bachne ke liye. Agar aap bilkul bhi confuse nahi hona chahte aur har character ko pehchanna chahte hain, toh official list ke ilawa yeh 3 cheezein zaroor dekhein.</p>
+      <ol class="list list--plain" id="list-extra"></ol>
+    </section>
+
+    <section class="sec" id="sec-shortcut" aria-labelledby="h-shortcut">
+      <div class="shortcut cut">
+        <h2 id="h-shortcut">Agar time kam ho (Shortcut)</h2>
+        <p>Avengers: Doomsday ke directors (Russo Brothers) ke mutabiq, agar aapke paas bilkul time nahi hai, toh sirf <b>Avengers: Endgame</b> aur <b>Loki (Seasons 1 &amp; 2)</b> dekh kar bhi aap movie ki main story aasaani se samajh sakte hain.</p>
+        <button type="button" class="btn btn--primary" id="shortcutBtn">Sirf shortcut list dikhao</button>
+      </div>
+    </section>
+
+    <p class="empty" id="empty" hidden></p>
+
+    <section class="outro cut" aria-labelledby="outroTitle">
+      <div class="outro__art" aria-hidden="true"><img src="poster.jpg" alt="" width="455" height="674" loading="lazy" decoding="async"></div>
+      <div class="outro__in">
+        <h2 id="outroTitle">Doomsday ke liye taiyaar?</h2>
+        <p id="outroText">Watchlist shuru karein.</p>
+        <button type="button" class="btn btn--primary" id="topBtn">Countdown dekhein</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Aapka progress sirf is browser ke localStorage mein save hota hai. Browser data clear karne par ya kisi doosre device par yeh nahi dikhega.</p>
+      <p>Ratings, runtime aur platforms list banate samay ke hain, inme badlav ho sakta hai. Release date aur images Marvel Studios ke promotional material se hain, yeh ek fan-made watchlist hai.</p>
+      <p class="warn" id="storageWarn" hidden>Is browser mein storage band hai (private mode ho sakta hai), isliye tick save nahi honge.</p>
+      <div class="foot__act">
+        <button type="button" class="btn btn--ghost" id="instFoot">App ki tarah install karo</button>
+        <button type="button" class="btn btn--ghost" id="resetBtn">Progress reset karo</button>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<aside class="install" id="install" role="dialog" aria-labelledby="inTitle" hidden>
+  <div class="install__card">
+    <img src="icon-192.png" alt="" width="52" height="52">
+    <div>
+      <strong id="inTitle">Doomsday Watchlist install karo</strong>
+      <p id="inText">Home screen se app ki tarah kholein. Countdown aur aapka progress ek tap door rahega.</p>
+    </div>
+    <div class="install__act">
+      <button type="button" class="btn btn--primary" id="inGo">Install karo</button>
+      <button type="button" class="btn btn--ghost" id="inNo">Baad mein</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Settings: yahan se badal sakte hain ===== */
+  // India release: 17 December 2026 (IST) ke din ki shuruat tak countdown.
+  var RELEASE = new Date('2026-12-17T00:00:00+05:30').getTime();
+  var KEY = 'mcu-doomsday-watchlist:v1';
+  var SNOOZE_KEY = 'doomsday-install-snooze';
+
+  var FILTERS = ['all', 'todo', 'done', 'shortcut'];
+  var SHORTCUT = ['avengers-endgame', 'loki'];
+  var EMPTY = {
+    all: 'Koi title nahi mila.',
+    todo: 'Shabaash! Aapne saari titles dekh li hain.',
+    done: 'Abhi tak koi title tick nahi kiya. Kisi bhi title ke neeche "Haan, maine yeh dekh liya" par tap karein.',
+    shortcut: 'Koi title nahi mila.'
+  };
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  var ITEMS = [
+    { id: 'x-men', sec: 'official', title: 'X-Men', year: '2000', run: '1h 44m', cert: 'U/A', imdb: '7.3', plat: 'JioHotstar', img: 'x-men.jpg',
+      text: 'Purane X-Men heroes (Professor X, Magneto, Cyclops, Mystique) se milne ke liye.' },
+    { id: 'x2-x-men-united', sec: 'official', title: 'X2: X-Men United', year: '2003', ph: 'X2',
+      text: 'X-Men ki team aur Nightcrawler jaise characters ki kahani aage badhane ke liye.' },
+    { id: 'captain-america-the-first-avenger', sec: 'official', title: 'Captain America: The First Avenger', year: '2011', run: '2h 4m', cert: 'U', imdb: '6.9', plat: 'JioHotstar', img: 'captain-america-first-avenger.jpg',
+      text: 'Steve Rogers aur Peggy Carter ki shuruat samajhne ke liye.' },
+    { id: 'the-avengers', sec: 'official', title: 'The Avengers', year: '2012', run: '2h 23m', cert: 'U/A', imdb: '8.0', plat: 'JioHotstar', img: 'the-avengers.jpg',
+      text: 'Original Avengers team aur Loki ke pehle hamle ko dekhne ke liye.' },
+    { id: 'avengers-infinity-war', sec: 'official', title: 'Avengers: Infinity War', year: '2018', run: '2h 29m', cert: 'U/A', imdb: '8.4', plat: 'JioHotstar', img: 'avengers-infinity-war.jpg',
+      text: 'Thanos ke sath pehli badi jung aur sabhi heroes ke milne ki kahani.' },
+    { id: 'avengers-endgame', sec: 'official', title: 'Avengers: Endgame', year: '2019', run: '3h 1m', cert: 'U/A', imdb: '8.4', plat: 'JioHotstar', img: 'avengers-endgame.jpg',
+      text: 'Time travel aur purane Avengers ke safar ka anjaam.',
+      note: 'Note: Disney+ par iska naya Encore version bhi aaya hai jisme Doomsday se juday kuch extra scenes hain.' },
+    { id: 'loki', sec: 'official', title: 'Loki', year: '2021', run: '2 Seasons', imdb: '8.2', plat: 'JioHotstar', img: 'loki.jpg',
+      lead: 'Yeh is list ki iklauti series hai.',
+      text: 'Multiverse, TVA aur Loki ke naye role ko samajhne ke liye yeh sabse zaroori hai.' },
+    { id: 'shang-chi', sec: 'official', title: 'Shang-Chi and the Legend of the Ten Rings', year: '2021', run: '2h 12m', cert: 'U/A', imdb: '7.3', plat: 'JioHotstar', img: 'shang-chi.jpg',
+      text: 'Naye hero Shang-Chi aur uske Ten Rings ke raaz janne ke liye.' },
+    { id: 'spider-man-no-way-home', sec: 'official', title: 'Spider-Man: No Way Home', year: '2021', run: '2h 28m', cert: 'U/A', imdb: '8.1', plat: 'SonyLiv +4', img: 'spider-man-no-way-home.jpg',
+      text: 'Multiverse ke darwaze khulne aur alag-alag Spider-Men ke milne ki kahani.' },
+    { id: 'doctor-strange-multiverse-of-madness', sec: 'official', title: 'Doctor Strange in the Multiverse of Madness', year: '2022', run: '2h 6m', cert: 'U/A', imdb: '6.8', plat: 'JioHotstar', img: 'doctor-strange-multiverse-of-madness.jpg',
+      text: '"Incursions" (do universes ke takrane) ka khatra samajhne ke liye.' },
+    { id: 'black-panther-wakanda-forever', sec: 'official', title: 'Black Panther: Wakanda Forever', year: '2022', run: '2h 41m', cert: 'U/A', imdb: '6.6', plat: 'JioHotstar', img: 'black-panther-wakanda-forever.jpg',
+      text: 'Shuri ke naye Black Panther banne aur Namor (Talokan ke raja) se milne ke liye.' },
+    { id: 'deadpool-and-wolverine', sec: 'official', title: 'Deadpool & Wolverine', year: '2024', ph: 'D&W',
+      text: 'Fox ke X-Men universe aur MCU ke aapas mein judne ki kahani.' },
+    { id: 'captain-america-brave-new-world', sec: 'official', title: 'Captain America: Brave New World', year: '2025', run: '1h 58m', imdb: '5.6', plat: 'JioHotstar', img: 'captain-america-brave-new-world.jpg',
+      text: 'Sam Wilson (naye Captain America) aur uski nayi team ko samajhne ke liye.' },
+    { id: 'thunderbolts', sec: 'official', title: 'Thunderbolts', year: '2025', run: '2h 6m', imdb: '7.1', plat: 'JioHotstar', img: 'thunderbolts.jpg',
+      text: 'Yelena, Bucky aur Red Guardian jaise anti-heroes ki team (jo baad mein New Avengers banti hai) ko janne ke liye.' },
+    { id: 'the-fantastic-four-first-steps', sec: 'official', title: 'The Fantastic Four: First Steps', year: '2025', run: '1h 55m', imdb: '6.8', plat: 'JioHotstar', img: 'fantastic-four-first-steps.jpg',
+      text: 'Reed Richards, Sue Storm aur Fantastic Four ki family (aur Doctor Doom ke connection) ko samajhne ke liye.' },
+
+    { id: 'spider-man-brand-new-day', sec: 'extra', title: 'Spider-Man: Brand New Day', year: '2026', run: '2h 32m', imdb: '7.8', plat: 'Netflix +5', img: 'spider-man-brand-new-day.jpg',
+      text: 'Yeh Doomsday se thik pehle release hui movie hai, isliye Spider-Man ki current situation isme milegi.' },
+    { id: 'the-falcon-and-the-winter-soldier', sec: 'extra', title: 'The Falcon and the Winter Soldier', year: '2021', run: '1 Season', imdb: '7.1', plat: 'JioHotstar', img: 'falcon-and-the-winter-soldier.jpg',
+      text: 'Isse aapko samajh aayega ke Sam Wilson ko Captain America ki shield kaise mili aur John Walker (US Agent) kaun hai.' },
+    { id: 'x-men-days-of-future-past', sec: 'extra', title: 'X-Men: Days of Future Past', year: '2014', run: '2h 11m', cert: 'U/A', imdb: '7.9', plat: 'JioHotstar', img: 'x-men-days-of-future-past.jpg',
+      text: 'Purane aur naye X-Men actors (jaise Beast aur Professor X) ka timeline confusion door karne ke liye yeh best movie hai.' }
+  ];
+
+  var state = { watched: {}, filter: 'all' };
+  var storageOk = true;
+  var rows = {};
+  var segs = [];
+  var nextId = null;
+  var filterTimer = null;
+  var canAnimate = !!(document.documentElement.classList.contains('js') && Element.prototype.animate);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    topbar: $('topbar'), topCount: $('topCount'), topBar: $('topBar'), pCount: $('pCount'), segs: $('segs'),
+    nextBtn: $('nextBtn'), nextTitle: $('nextTitle'), filters: $('filters'),
+    secOfficial: $('sec-official'), secExtra: $('sec-extra'), secShortcut: $('sec-shortcut'),
+    countOfficial: $('count-official'), countExtra: $('count-extra'),
+    listOfficial: $('list-official'), listExtra: $('list-extra'),
+    empty: $('empty'), warn: $('storageWarn'), reset: $('resetBtn'), shortcutBtn: $('shortcutBtn'),
+    outroText: $('outroText'), topBtn: $('topBtn'),
+    cdGrid: $('cdGrid'), cdLive: $('cdLive'), cdTitle: $('cdTitle'),
+    cdD: $('cdD'), cdH: $('cdH'), cdM: $('cdM'), cdS: $('cdS'),
+    install: $('install'), inTitle: $('inTitle'), inText: $('inText'), inGo: $('inGo'), inNo: $('inNo'),
+    instTop: $('instTop'), instFoot: $('instFoot')
+  };
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- storage ---------- */
+  function load() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { storageOk = false; }
+    if (!raw) return;
+    try {
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        if (p.watched && typeof p.watched === 'object') state.watched = p.watched;
+        if (FILTERS.indexOf(p.filter) > -1) state.filter = p.filter;
+      }
+    } catch (e) { /* corrupted value, fresh start */ }
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      storageOk = false;
+    }
+    els.warn.hidden = storageOk;
+  }
+
+  function fmtDate(ts) {
+    try {
+      var d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  /* ---------- countdown ---------- */
+  var lastMinute = -1;
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function setNum(el, val, bump) {
+    if (el.textContent === val) return;
+    el.textContent = val;
+    if (bump && canAnimate) {
+      el.animate([{ transform: 'translateY(-7px)', opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    }
+  }
+
+  function renderCount() {
+    var diff = RELEASE - Date.now();
+    if (diff <= 0) {
+      els.cdGrid.hidden = true;
+      els.cdLive.hidden = false;
+      els.cdTitle.textContent = 'Doomsday aa chuki hai';
+      return false;
+    }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    setNum(els.cdD, pad(d), false);
+    setNum(els.cdH, pad(h), false);
+    setNum(els.cdM, pad(m), false);
+    setNum(els.cdS, pad(s), true);
+    if (m !== lastMinute) {
+      lastMinute = m;
+      els.cdGrid.setAttribute('aria-label', d + ' din ' + h + ' ghante ' + m + ' minute baaki');
+    }
+    return true;
+  }
+
+  function countLoop() {
+    if (renderCount()) setTimeout(countLoop, 1000 - (Date.now() % 1000) + 15);
+  }
+
+  /* ---------- render ---------- */
+  function rowHTML(it, n) {
+    var poster = it.img
+      ? '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + ' poster" width="84" height="84" loading="lazy" decoding="async">'
+      : '<span class="ph" aria-hidden="true">' + esc(it.ph) + '</span>';
+
+    var chips = '<span class="chip">' + esc(it.year) + '</span>';
+    if (it.run) chips += '<span class="chip">' + esc(it.run) + '</span>';
+    if (it.cert) chips += '<span class="chip chip--cert">' + esc(it.cert) + '</span>';
+    if (it.plat) chips += '<span class="chip">' + esc(it.plat) + '</span>';
+    if (it.imdb) chips += '<span class="chip chip--imdb">IMDb ' + esc(it.imdb) + '</span>';
+
+    var body = '<p class="entry__text">' + (it.lead ? '<b>' + esc(it.lead) + '</b> ' : '') + esc(it.text) + '</p>';
+    if (it.note) body += '<p class="entry__note">' + esc(it.note) + '</p>';
+
+    var node = n
+      ? '<div class="node" aria-hidden="true"><span class="node__n">' + n + '</span>' + CHECK + '</div>'
+      : '';
+
+    return '<li class="row" id="t-' + esc(it.id) + '" data-id="' + esc(it.id) + '">' +
+      node +
+      '<article class="entry cut">' +
+        '<div class="entry__top">' +
+          '<div class="poster">' + poster + '<span class="poster__ok" aria-hidden="true">' + CHECK + '</span></div>' +
+          '<div class="entry__head"><h3 class="entry__title">' + esc(it.title) + '</h3><div class="chips">' + chips + '</div></div>' +
+        '</div>' +
+        '<div class="entry__body">' + body + '</div>' +
+        '<label class="tick">' +
+          '<input type="checkbox" class="tick__in" data-id="' + esc(it.id) + '">' +
+          '<span class="box" aria-hidden="true">' + CHECK + '</span>' +
+          '<span class="tick__txt"><span class="off">Haan, maine yeh dekh liya</span><span class="on">Dekh liya</span><span class="sr">: ' + esc(it.title) + '</span></span>' +
+          '<span class="tick__when"></span>' +
+        '</label>' +
+      '</article>' +
+    '</li>';
+  }
+
+  function render() {
+    var htmlOfficial = '', htmlExtra = '', segHTML = '', n = 0;
+    ITEMS.forEach(function (it) {
+      if (it.sec === 'official') {
+        n += 1;
+        htmlOfficial += rowHTML(it, n);
+        segHTML += '<span class="seg" style="--i:' + (n - 1) + '" data-id="' + esc(it.id) + '"></span>';
+      } else {
+        htmlExtra += rowHTML(it, 0);
+      }
+    });
+    els.listOfficial.innerHTML = htmlOfficial;
+    els.listExtra.innerHTML = htmlExtra;
+    els.segs.innerHTML = segHTML;
+    segs = Array.prototype.slice.call(els.segs.children);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r) {
+      rows[r.getAttribute('data-id')] = r;
+    });
+  }
+
+  /* ---------- state -> UI ---------- */
+  function sync() {
+    var offTotal = 0, offDone = 0, exTotal = 0, exDone = 0, next = null, si = 0;
+
+    ITEMS.forEach(function (it) {
+      var done = !!state.watched[it.id];
+      var row = rows[it.id];
+      row.classList.toggle('is-done', done);
+      row.querySelector('.tick__in').checked = done;
+      row.querySelector('.tick__when').textContent = done ? fmtDate(state.watched[it.id]) : '';
+
+      if (it.sec === 'official') {
+        offTotal += 1;
+        if (segs[si]) segs[si].classList.toggle('on', done);
+        si += 1;
+        if (done) offDone += 1; else if (!next) next = it;
+      } else {
+        exTotal += 1;
+        if (done) exDone += 1;
+      }
+    });
+
+    var pct = offTotal ? Math.round((offDone / offTotal) * 100) : 0;
+    var label = offDone + ' / ' + offTotal;
+    els.topCount.textContent = label;
+    els.pCount.textContent = label;
+    els.topBar.style.width = pct + '%';
+    els.countOfficial.textContent = offDone + '/' + offTotal + ' dekhe';
+    els.countExtra.textContent = exDone + '/' + exTotal + ' dekhe';
+
+    nextId = next ? next.id : null;
+    els.nextTitle.textContent = next ? next.title : 'Aap Doomsday ke liye taiyaar hain';
+    els.nextBtn.disabled = !next;
+
+    els.outroText.textContent = next
+      ? (offTotal - offDone) + ' titles dekhna baaki hai. Time kam ho to Shortcut list dekhein.'
+      : 'Saari ' + offTotal + ' titles ho gayi. Ab bas 17 December ka intezaar.';
+  }
+
+  function matches(it) {
+    var done = !!state.watched[it.id];
+    if (state.filter === 'todo') return !done;
+    if (state.filter === 'done') return done;
+    if (state.filter === 'shortcut') return SHORTCUT.indexOf(it.id) > -1;
+    return true;
+  }
+
+  function applyFilter() {
+    var shown = { official: 0, extra: 0 };
+    ITEMS.forEach(function (it) {
+      var show = matches(it);
+      rows[it.id].hidden = !show;
+      if (show) shown[it.sec] += 1;
+    });
+    els.secOfficial.hidden = shown.official === 0;
+    els.secExtra.hidden = shown.extra === 0;
+    els.secShortcut.hidden = !(state.filter === 'all' || state.filter === 'shortcut');
+
+    var total = shown.official + shown.extra;
+    els.empty.hidden = total > 0;
+    els.empty.textContent = EMPTY[state.filter] || EMPTY.all;
+
+    Array.prototype.forEach.call(els.filters.querySelectorAll('.fchip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+    });
+  }
+
+  function setFilter(f) {
+    if (FILTERS.indexOf(f) < 0) return;
+    state.filter = f;
+    save();
+    applyFilter();
+  }
+
+  function goTo(id) {
+    var row = rows[id];
+    if (!row) return;
+    if (row.hidden || row.parentNode.parentNode.hidden) setFilter('all');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    row.classList.remove('flash');
+    void row.offsetWidth;
+    row.classList.add('flash');
+    setTimeout(function () { row.classList.remove('flash'); }, 1100);
+  }
+
+  /* ---------- scroll reveal + top bar ---------- */
+  var io = null;
+  if (document.documentElement.classList.contains('js') && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+  }
+  function revealAll() {
+    if (!io) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.row, .sec__head, .shortcut, .outro'), function (el) {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
+  var scrollTick = false;
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () {
+      els.topbar.classList.toggle('solid', window.scrollY > 24);
+      scrollTick = false;
+    });
+  }
+
+  /* ---------- install (PWA) ---------- */
+  var deferred = null;
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var installTimer = null;
+
+  function snoozed() {
+    try {
+      var t = Number(window.localStorage.getItem(SNOOZE_KEY));
+      return !!t && (Date.now() - t) < 3 * 864e5;
+    } catch (e) { return false; }
+  }
+  function snooze() {
+    try { window.localStorage.setItem(SNOOZE_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+  }
+
+  function showInstall(mode) {
+    if (isStandalone) return;
+    if (mode === 'ios') {
+      els.inText.textContent = 'Safari mein Share button dabayein, phir "Add to Home Screen" chunein.';
+      els.inGo.hidden = true;
+      els.inNo.textContent = 'Theek hai';
+    } else if (mode === 'manual') {
+      var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      els.inText.textContent = secure
+        ? 'Chrome ke menu (teen dots) mein "Install app" ya "Add to Home screen" chunein.'
+        : 'Install ke liye site HTTPS par host honi chahiye (GitHub Pages, Netlify ya Vercel). Uske baad Chrome ke teen dots menu se install ho jayega.';
+      els.inGo.hidden = true;
+      els.inNo.textContent = 'Theek hai';
+    } else {
+      els.inText.textContent = 'Home screen se app ki tarah kholein. Countdown aur aapka progress ek tap door rahega.';
+      els.inGo.hidden = false;
+      els.inNo.textContent = 'Baad mein';
+    }
+    els.install.hidden = false;
+    void els.install.offsetWidth;
+    els.install.classList.add('show');
+  }
+
+  function hideInstall() {
+    els.install.classList.remove('show');
+    setTimeout(function () { els.install.hidden = true; }, 480);
+  }
+
+  function runInstall() {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (c) {
+        if (c && c.outcome !== 'accepted') snooze();
+        deferred = null;
+        els.instTop.hidden = true;
+        hideInstall();
+      }).catch(function () { hideInstall(); });
+    } else {
+      showInstall(isIOS ? 'ios' : 'manual');
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (isStandalone) return;
+    els.instTop.hidden = false;
+    if (!snoozed()) {
+      clearTimeout(installTimer);
+      installTimer = setTimeout(function () { showInstall('prompt'); }, 2600);
+    }
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    els.instTop.hidden = true;
+    els.instFoot.hidden = true;
+    hideInstall();
+  });
+
+  els.inGo.addEventListener('click', runInstall);
+  els.inNo.addEventListener('click', function () { snooze(); hideInstall(); });
+  els.instTop.addEventListener('click', runInstall);
+  els.instFoot.addEventListener('click', runInstall);
+
+  if (isStandalone) els.instFoot.hidden = true;
+  if (isIOS && !isStandalone && !snoozed()) {
+    installTimer = setTimeout(function () { showInstall('ios'); }, 3500);
+  }
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache optional */ });
+    });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('tick__in')) return;
+    var id = t.getAttribute('data-id');
+    if (t.checked) state.watched[id] = Date.now(); else delete state.watched[id];
+    save();
+    sync();
+    if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) { /* ignore */ } }
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(applyFilter, (state.filter === 'todo' || state.filter === 'done') ? 450 : 0);
+  });
+
+  els.filters.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.fchip') : null;
+    if (b) setFilter(b.getAttribute('data-filter'));
+  });
+
+  els.segs.addEventListener('click', function (e) {
+    var s = e.target.closest ? e.target.closest('.seg') : null;
+    if (s) goTo(s.getAttribute('data-id'));
+  });
+
+  els.nextBtn.addEventListener('click', function () { if (nextId) goTo(nextId); });
+
+  els.shortcutBtn.addEventListener('click', function () {
+    setFilter('shortcut');
+    els.filters.scrollIntoView({ block: 'start' });
+  });
+
+  els.topBtn.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  els.reset.addEventListener('click', function () {
+    if (!Object.keys(state.watched).length) return;
+    if (window.confirm('Saare ticks hata kar progress reset karein?')) {
+      state.watched = {};
+      save();
+      sync();
+      applyFilter();
+    }
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) renderCount(); });
+
+  /* ---------- init ---------- */
+  load();
+  render();
+  sync();
+  applyFilter();
+  revealAll();
+  onScroll();
+  els.warn.hidden = storageOk;
+  renderCount();
+  countLoop();
+  setTimeout(function () { els.segs.classList.remove('boot'); }, 1400);
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.documentElement.classList.add('ready'); });
+  });
+})();
+</script>
+</body>
+</html>
